@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Operación aritmética</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4b79a1, #283e51);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background-color: #00c6ff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #009ac1;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>Enviar operación</h1>
+
+    <input id="operacion" 
+           placeholder="Escribe una operación: 3 + 5 * 2 - 4" 
+           size="40" />
+
+    <button id="enviar">Enviar</button>
+
+    <footer>
+      © Lizet Varela | n8n + OpenAI
+    </footer>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = 'https://lizvarela.app.n8n.cloud/webhook/8a17da93-ce66-4c07-a8c3-5d98ab4b8cec';
+
+    document.getElementById('enviar').onclick = async () => {
+      const operacion = document.getElementById('operacion').value;
+      const fechaHoraCliente = new Date().toISOString();
+
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ operacion, fechaHoraCliente })
+      });
+
+      alert('Enviado');
+    };
+  </script>
+
+</body>
+</html>
